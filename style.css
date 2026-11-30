@@ -237,12 +237,6 @@ header .logo {
     border-radius: 5px;
 }
 
-#lista-carrito li {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
 .btn-pedido {
     background-color: #8e4a67;
     color: white;
@@ -257,17 +251,13 @@ header .logo {
     background-color: #5f3045;
 }
 
-#mensaje-pedido {
-    font-weight: bold;
-    color: #5f3045;
-}
-
+#mensaje-pedido,
 #mensaje-contacto {
     font-weight: bold;
     color: #5f3045;
 }
 
-/* Páginas separadas */
+/* Navegación entre secciones */
 nav a.activo {
     color: #ffd6e5;
     border-bottom: 2px solid #ffd6e5;
@@ -288,7 +278,7 @@ section a {
     font-weight: bold;
 }
 
-/* ---------- Navegación entre secciones (una sola página) ---------- */
+/* Mostrar una sola sección a la vez */
 .vista {
     display: none;
 }
@@ -329,7 +319,7 @@ dialog.drawer .nav-link {
     }
 }
 
-/* ---------- Opciones: campos nuevos ---------- */
+/* Opciones de personalización */
 #opciones textarea {
     display: block;
     width: 100%;
@@ -344,7 +334,7 @@ dialog.drawer .nav-link {
     margin-right: 8px;
 }
 
-/* ---------- Inicio de sesión y registro ---------- */
+/* Inicio de sesión y registro */
 .pestanas {
     display: flex;
     gap: 10px;
@@ -393,7 +383,7 @@ dialog.drawer .nav-link {
     margin-top: 18px;
 }
 
-/* Menú siempre visible en pantallas anchas (también si Bootstrap no carga) */
+/* Menú visible en pantallas anchas */
 @media (min-width: 768px) {
     nav .container-fluid {
         display: flex !important;
@@ -445,9 +435,7 @@ dialog.drawer .nav-link {
     }
 }
 
-/* ---------- Diseño adaptable (responsive) ---------- */
-
-/* Base: nada se sale de la pantalla */
+/* Diseño adaptable */
 *,
 *::before,
 *::after {
@@ -459,14 +447,12 @@ img {
     height: auto;
 }
 
-/* Campos de texto del formulario de contacto a todo el ancho */
 input[type="text"],
 input[type="email"],
 textarea {
     width: 100%;
 }
 
-/* Cuadrícula del catálogo: se ajusta sola, también en pantallas muy pequeñas */
 .catalogo-grid {
     grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
 }
@@ -544,7 +530,7 @@ textarea {
         font-size: 13px;
     }
 
-    /* Carrito: el botón "Quitar" baja debajo del detalle */
+    /* Carrito */
     #lista-carrito li {
         flex-direction: column;
         align-items: flex-start;
@@ -555,7 +541,7 @@ textarea {
         align-self: flex-end;
     }
 
-    /* Botones de Opciones y formularios a todo el ancho */
+    /* Botones a todo el ancho */
     #opciones .btn-pedido,
     #carrito .btn-pedido,
     .form-sesion .btn-pedido,
@@ -566,7 +552,6 @@ textarea {
         margin-bottom: 8px;
     }
 
-    /* Pestañas de sesión repartidas en el ancho */
     .pestanas {
         flex-wrap: wrap;
     }
@@ -581,7 +566,7 @@ textarea {
     }
 }
 
-/* Celulares muy pequeños: catálogo en una columna */
+/* Celulares muy pequeños */
 @media (max-width: 400px) {
     .catalogo-grid {
         grid-template-columns: 1fr;
@@ -592,7 +577,7 @@ textarea {
     }
 }
 
-/* Ajustes adicionales para celular */
+/* Ajustes adicionales */
 html,
 body {
     overflow-x: hidden;
