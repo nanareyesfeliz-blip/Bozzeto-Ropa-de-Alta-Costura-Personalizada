@@ -754,7 +754,7 @@ if (formPago) {
         msg.classList.add("alert-success");
 
         msg.textContent =
-            "¡Pago de demostración completado! Nos comunicaremos contigo para coordinar la confección y entrega.";
+            "¡Pago completado! Nos comunicaremos contigo para coordinar la confección y entrega.";
 
         mostrarCarrito();
     });
