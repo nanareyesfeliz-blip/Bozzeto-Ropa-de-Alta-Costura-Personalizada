@@ -34,6 +34,7 @@
                         <li class="nav-item"><a class="nav-link" href="#catalogo" data-nav="catalogo">Catálogo</a></li>
                         <li class="nav-item"><a class="nav-link" href="#opciones" data-nav="opciones">Opciones</a></li>
                         <li class="nav-item"><a class="nav-link" href="#carrito" data-nav="carrito">Carrito</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#pago" data-nav="pago">Pago</a></li>
                         <li class="nav-item"><a class="nav-link" href="#sesion" data-nav="sesion" id="nav-sesion">Iniciar sesión</a></li>
                     </ul>
                 </div>
@@ -238,6 +239,58 @@
                 <button id="btn-pedido" class="btn-pedido">Poner la orden</button>
                 <p id="mensaje-pedido" class="mensaje"></p>
             </section>
+        </main>
+    </div>
+
+    <!-- ========== PAGO ========== -->
+    <div class="vista" data-vista="pago">
+        <main class="container my-4">
+            <div class="row justify-content-center">
+                <div class="col-lg-7 col-md-9">
+                    <div class="card shadow-sm border-0 mb-4">
+                        <div class="card-header bg-dark text-white py-3">
+                            <h2 class="h5 mb-0">Área de Pago</h2>
+                        </div>
+                        <div class="card-body p-4">
+                            <h3 class="h6 text-secondary mb-3">Resumen de tu pedido</h3>
+                            <ul id="pago-lista" class="list-group list-group-flush mb-4"></ul>
+
+                            <div id="pago-vacio" class="alert alert-warning d-none" role="alert">
+                                Tu carrito está vacío. Escoge un vestido en el
+                                <a href="#catalogo" class="alert-link">catálogo</a>.
+                            </div>
+
+                            <form id="form-pago" novalidate>
+                                <div class="mb-3">
+                                    <label for="pago-nombre" class="form-label">Nombre del titular</label>
+                                    <input type="text" class="form-control" id="pago-nombre" placeholder="Nombre completo" required autocomplete="off">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="pago-tarjeta" class="form-label">Número de tarjeta de prueba</label>
+                                    <input type="text" class="form-control" id="pago-tarjeta" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456" required autocomplete="off">
+                                </div>
+                                <div class="row">
+                                    <div class="col-6 mb-3">
+                                        <label for="pago-vence" class="form-label">Vencimiento</label>
+                                        <input type="text" class="form-control" id="pago-vence" placeholder="MM/AA" maxlength="5" required autocomplete="off">
+                                    </div>
+                                    <div class="col-6 mb-3">
+                                        <label for="pago-cvv" class="form-label">CVV de prueba</label>
+                                        <input type="password" class="form-control" id="pago-cvv" inputmode="numeric" maxlength="4" placeholder="123" required autocomplete="off">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-dark w-100 py-2 mt-2">Confirmar y pagar</button>
+                                <div id="mensaje-pago" class="mt-3 alert d-none" role="alert"></div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="alert alert-light border">
+                        <p class="mb-1"><strong>¿Dudas con tu pago?</strong></p>
+                        <p class="mb-0">Escríbenos a <a href="mailto:bozzeto2026@gmail.com">bozzeto2026@gmail.com</a>
+                        o llama al <a href="tel:+18099035685">809-903-5685</a>.</p>
+                    </div>
+                </div>
+            </div>
         </main>
     </div>
 
