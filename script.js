@@ -41,6 +41,8 @@ const TITULOS = {
     pago: "Pago"
 };
 
+let destinoPendiente = "inicio";
+
 function irA(nombre) {
     if (location.hash === "#" + nombre) {
         mostrarVista();
@@ -49,51 +51,44 @@ function irA(nombre) {
     }
 }
 
-function mostrarVista() {
-    let nombre = location.hash.replace("#", "");
+function solicitarAcceso(destino) {
+    destinoPendiente = destino;
+    cambiarModo("login");
 
-    if (VISTAS.indexOf(nombre) === -1) {
-        nombre = "inicio";
+    const mensaje = document.getElementById("mensaje-login");
+    if (mensaje) {
+        mensaje.textContent =
+            "Para utilizar esta función debes iniciar sesión o crear una cuenta.";
     }
 
-    // Obliga a iniciar sesión o registrarse antes de entrar a la tienda.
+    irA("sesion");
+}
+
+function requiereSesion(destino) {
+    if (usuarioActual()) return true;
+    solicitarAcceso(destino);
+    return false;
+}
+
+
+function mostrarVista() {
+    let nombre = location.hash.replace("#", "");
+    if (VISTAS.indexOf(nombre) === -1) nombre = "inicio";
+
     const usuario = usuarioActual();
+    const vistasPrivadas = ["opciones", "carrito", "pago"];
 
-    if (!usuario && nombre !== "sesion") {
-        if (location.hash !== "#sesion") {
-            location.hash = "sesion";
-        }
-
-        const mensajeAcceso = document.getElementById("mensaje-login");
-
-        if (mensajeAcceso) {
-            mensajeAcceso.textContent =
-                "Debes registrarte o iniciar sesión para poder usar la tienda.";
-        }
-
-        document.querySelectorAll(".vista").forEach(function (vista) {
-            vista.classList.toggle(
-                "activa",
-                vista.dataset.vista === "sesion"
-            );
-        });
-
-        mostrarCuenta();
+    if (!usuario && vistasPrivadas.includes(nombre)) {
+        solicitarAcceso(nombre);
         return;
     }
 
     document.querySelectorAll(".vista").forEach(function (vista) {
-        vista.classList.toggle(
-            "activa",
-            vista.dataset.vista === nombre
-        );
+        vista.classList.toggle("activa", vista.dataset.vista === nombre);
     });
 
     document.querySelectorAll("[data-nav]").forEach(function (enlace) {
-        enlace.classList.toggle(
-            "activo",
-            enlace.dataset.nav === nombre
-        );
+        enlace.classList.toggle("activo", enlace.dataset.nav === nombre);
     });
 
     document.title =
@@ -101,10 +96,7 @@ function mostrarVista() {
 
     try {
         const drawer = document.getElementById("navbarDrawer");
-
-        if (drawer && drawer.open) {
-            drawer.close();
-        }
+        if (drawer && drawer.open) drawer.close();
     } catch (e) {}
 
     if (nombre === "opciones") mostrarOpciones();
@@ -142,6 +134,7 @@ document.querySelectorAll(".btn-agregar").forEach(function (boton) {
 
         guardar(CLAVE_PRENDA, nombre);
 
+        if (!requiereSesion("opciones")) return;
         irA("opciones");
     });
 });
@@ -215,6 +208,8 @@ function faltanDatos(opciones) {
 // Guardar personalización.
 
 document.getElementById("btn-guardar").addEventListener("click", function () {
+    if (!requiereSesion("opciones")) return;
+
     const opciones = leerFormularioOpciones();
 
     if (faltanDatos(opciones)) {
@@ -233,6 +228,8 @@ document.getElementById("btn-guardar").addEventListener("click", function () {
 // Agregar prenda al carrito.
 
 document.getElementById("btn-agregar-carrito").addEventListener("click", function () {
+    if (!requiereSesion("carrito")) return;
+
     const prenda = leer(CLAVE_PRENDA, null);
 
     if (!prenda) {
@@ -320,6 +317,7 @@ function mostrarCarrito() {
     const carrito = leer(CLAVE_CARRITO, []);
 
     listaCarrito.innerHTML = "";
+    mensajePedido.textContent = "";
 
     carrito.forEach(function (prenda, indice) {
         const item = document.createElement("li");
@@ -385,22 +383,44 @@ function mostrarCarrito() {
     });
 }
 
-// Botón Ir a pagar.
+// Botón para poner la orden: muestra la confirmación sin ir al pago.
 
 const btnPedido = document.getElementById("btn-pedido");
+const btnIrPago = document.getElementById("btn-ir-pago");
 
 if (btnPedido) {
-    btnPedido.textContent = "Ir a pagar";
+    btnPedido.textContent = "Poner la orden";
 
     btnPedido.addEventListener("click", function () {
+        if (!requiereSesion("carrito")) return;
+
         const carrito = leer(CLAVE_CARRITO, []);
 
         if (carrito.length === 0) {
             mensajePedido.textContent =
-                "Tu carrito está vacío. Agrega una prenda primero.";
-        } else {
-            irA("pago");
+                "Tu carrito está vacío. Agrega un vestido primero";
+            return;
         }
+
+        mensajePedido.textContent =
+            "¡Pedido recibido! El servicio al cliente se contactará contigo en 48 horas laborales para cotizar detalles de la compra";
+    });
+}
+
+// Este botón es el único que lleva al área de pago.
+if (btnIrPago) {
+    btnIrPago.addEventListener("click", function () {
+        if (!requiereSesion("pago")) return;
+
+        const carrito = leer(CLAVE_CARRITO, []);
+
+        if (carrito.length === 0) {
+            mensajePedido.textContent =
+                "Tu carrito está vacío. Agrega un vestido primero";
+            return;
+        }
+
+        irA("pago");
     });
 }
 
@@ -571,7 +591,9 @@ document.getElementById("form-registro").addEventListener("submit", async functi
 
     mostrarCuenta();
 
-    irA("inicio");
+    const destino = destinoPendiente || "inicio";
+        destinoPendiente = "inicio";
+        irA(destino);
 });
 
 // Inicio de sesión.
@@ -609,7 +631,9 @@ document.getElementById("form-login").addEventListener("submit", async function 
 
     mostrarCuenta();
 
-    irA("inicio");
+    const destino = destinoPendiente || "inicio";
+        destinoPendiente = "inicio";
+        irA(destino);
 });
 
 // Cerrar sesión.
@@ -694,6 +718,8 @@ const formPago = document.getElementById("form-pago");
 if (formPago) {
     formPago.addEventListener("submit", function (evento) {
         evento.preventDefault();
+
+        if (!requiereSesion("pago")) return;
 
         const msg =
             document.getElementById("mensaje-pago");
